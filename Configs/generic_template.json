@@ -1,0 +1,130 @@
+{
+  "sites": [
+    {
+      "name": "GenericHotel",
+      "urlPattern": ".*",
+      "baseUrl": "",
+      "waitTimeMs": 0,
+      "requiresJavaScript": false,
+      "adapterType": "Generic",
+      "roomContainerSelector": {
+        "cssSelector": ".room, [class*='room'], [data-room]",
+        "extractText": true,
+        "isOptional": false,
+        "fallbackSelectors": [
+          {
+            "cssSelector": ".accommodation-item",
+            "extractText": true
+          },
+          {
+            "cssSelector": "[data-testid*='room']",
+            "extractText": true
+          }
+        ]
+      },
+      "roomFieldMappings": [
+        {
+          "fieldName": "RoomType",
+          "selector": {
+            "cssSelector": "h2, h3, .room-name, [class*='name']",
+            "extractText": true,
+            "isOptional": true,
+            "fallbackSelectors": [
+              {
+                "cssSelector": ".title",
+                "extractText": true
+              }
+            ]
+          },
+          "dataType": "string"
+        },
+        {
+          "fieldName": "Price",
+          "selector": {
+            "cssSelector": ".price, [class*='price'], [data-price]",
+            "extractText": true,
+            "regexPattern": "(?:[$€GBP])\\s*([0-9,\\.]+)",
+            "isOptional": true,
+            "fallbackSelectors": [
+              {
+                "cssSelector": "span[class*='amount']",
+                "extractText": true
+              }
+            ]
+          },
+          "dataType": "decimal",
+          "replaceCharacter": ",",
+          "replaceWith": "."
+        },
+        {
+          "fieldName": "Currency",
+          "selector": {
+            "cssSelector": ".currency, [class*='currency']",
+            "extractText": true,
+            "regexPattern": "([A-Z]{3}|[$€£])",
+            "isOptional": true
+          },
+          "dataType": "string"
+        },
+        {
+          "fieldName": "Description",
+          "selector": {
+            "cssSelector": ".description, .amenities, [class*='description']",
+            "extractText": true,
+            "isOptional": true
+          },
+          "dataType": "string"
+        },
+        {
+          "fieldName": "Capacity",
+          "selector": {
+            "cssSelector": ".capacity, [class*='capacity'], .guests",
+            "extractText": true,
+            "regexPattern": "(\\d+)",
+            "isOptional": true
+          },
+          "dataType": "int"
+        },
+        {
+          "fieldName": "CancellationPolicy",
+          "selector": {
+            "cssSelector": ".cancellation, [class*='cancellation'], [class*='policy']",
+            "extractText": true,
+            "isOptional": true
+          },
+          "dataType": "string"
+        }
+      ],
+      "hotelFieldMappings": [
+        {
+          "fieldName": "HotelName",
+          "selector": {
+            "cssSelector": "h1, .hotel-name, [class*='hotel-name']",
+            "extractText": true,
+            "isOptional": true
+          },
+          "dataType": "string"
+        },
+        {
+          "fieldName": "City",
+          "selector": {
+            "cssSelector": ".city, .location, [class*='city']",
+            "extractText": true,
+            "isOptional": true
+          },
+          "dataType": "string"
+        },
+        {
+          "fieldName": "StarRating",
+          "selector": {
+            "cssSelector": ".rating, .stars, [class*='rating']",
+            "extractText": true,
+            "regexPattern": "([0-9.]+)",
+            "isOptional": true
+          },
+          "dataType": "decimal"
+        }
+      ]
+    }
+  ]
+}

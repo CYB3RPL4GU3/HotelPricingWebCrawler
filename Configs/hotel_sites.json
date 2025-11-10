@@ -1,0 +1,161 @@
+{
+  "sites": [
+    {
+      "name": "BookingCom",
+      "urlPattern": "booking\\.com",
+      "baseUrl": "https://www.booking.com",
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36",
+      "waitTimeMs": 2000,
+      "requiresJavaScript": true,
+      "adapterType": "Generic",
+      "roomContainerSelector": {
+        "cssSelector": ".room_block",
+        "extractText": true,
+        "isOptional": false
+      },
+      "roomFieldMappings": [
+        {
+          "fieldName": "RoomType",
+          "selector": {
+            "cssSelector": ".room_name",
+            "extractText": true,
+            "isOptional": true
+          },
+          "dataType": "string"
+        },
+        {
+          "fieldName": "Price",
+          "selector": {
+            "cssSelector": ".price",
+            "extractText": true,
+            "regexPattern": "([0-9.]+)",
+            "isOptional": true
+          },
+          "dataType": "decimal",
+          "replaceCharacter": ",",
+          "replaceWith": ""
+        },
+        {
+          "fieldName": "Currency",
+          "selector": {
+            "cssSelector": ".currency",
+            "extractText": true,
+            "isOptional": true
+          },
+          "dataType": "string"
+        },
+        {
+          "fieldName": "Description",
+          "selector": {
+            "cssSelector": ".room_description",
+            "extractText": true,
+            "isOptional": true
+          },
+          "dataType": "string"
+        },
+        {
+          "fieldName": "Capacity",
+          "selector": {
+            "cssSelector": ".room_capacity",
+            "extractText": true,
+            "regexPattern": "(\\d+)",
+            "isOptional": true
+          },
+          "dataType": "int"
+        }
+      ],
+      "hotelFieldMappings": [
+        {
+          "fieldName": "HotelName",
+          "selector": {
+            "cssSelector": ".hotel_name",
+            "extractText": true,
+            "isOptional": true
+          },
+          "dataType": "string"
+        },
+        {
+          "fieldName": "StarRating",
+          "selector": {
+            "cssSelector": ".hotel_rating",
+            "extractText": true,
+            "regexPattern": "([0-9.]+)",
+            "isOptional": true
+          },
+          "dataType": "decimal"
+        },
+        {
+          "fieldName": "City",
+          "selector": {
+            "cssSelector": ".hotel_city",
+            "extractText": true,
+            "isOptional": true
+          },
+          "dataType": "string"
+        }
+      ],
+      "customHeaders": {
+        "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+        "Referer": "https://www.booking.com/"
+      },
+      "customParameters": {
+        "checkoutDelay": 3000
+      }
+    },
+    {
+      "name": "AirbnbCom",
+      "urlPattern": "airbnb\\.(com|co\\.uk)",
+      "baseUrl": "https://www.airbnb.com",
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36",
+      "waitTimeMs": 3000,
+      "requiresJavaScript": true,
+      "adapterType": "Generic",
+      "roomContainerSelector": {
+        "cssSelector": "[role='listitem']",
+        "extractText": true,
+        "isOptional": false
+      },
+      "roomFieldMappings": [
+        {
+          "fieldName": "RoomType",
+          "selector": {
+            "cssSelector": ".t6xhp70",
+            "extractText": true,
+            "isOptional": true
+          },
+          "dataType": "string"
+        },
+        {
+          "fieldName": "Price",
+          "selector": {
+            "cssSelector": "._tyxjp1",
+            "extractText": true,
+            "regexPattern": "\\$?([0-9,]+)",
+            "isOptional": true
+          },
+          "dataType": "decimal",
+          "replaceCharacter": ",",
+          "replaceWith": ""
+        }
+      ],
+      "hotelFieldMappings": []
+    }
+  ],
+  "httpClientSettings": {
+    "timeoutSeconds": 30,
+    "followRedirects": true,
+    "maxRedirects": 5,
+    "acceptLanguage": "en-US,en;q=0.9"
+  },
+  "retryPolicySettings": {
+    "maxRetries": 3,
+    "initialDelayMs": 1000,
+    "maxDelayMs": 10000,
+    "backoffMultiplier": 2.0
+  },
+  "cacheSettings": {
+    "enabled": true,
+    "durationMinutes": 60,
+    "keyPrefix": "hotel_crawler_"
+  }
+}
